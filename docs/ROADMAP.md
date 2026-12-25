@@ -10,7 +10,7 @@ through a pull request.
       magnetization, with tests.
 - [x] Phase 2 - Metropolis dynamics: single-spin updates and full sweeps with the
       Metropolis acceptance rule, with tests.
-- [ ] Phase 3 - Observables: energy, magnetization, specific heat and
+- [x] Phase 3 - Observables: energy, magnetization, specific heat and
       susceptibility with equilibration and sampling.
 - [ ] Phase 4 - Temperature sweep: run across a temperature range and locate the
       critical point.
