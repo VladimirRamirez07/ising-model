@@ -16,5 +16,5 @@ through a pull request.
       critical point.
 - [x] Phase 5 - Visualization: plots of the observables vs temperature and lattice
       snapshots.
-- [ ] Phase 6 - Performance: vectorized checkerboard updates with a benchmark.
+- [x] Phase 6 - Performance: vectorized checkerboard updates with a benchmark.
 - [ ] Phase 7 - Polish: CLI, reproducible runs, documentation and a README gallery.

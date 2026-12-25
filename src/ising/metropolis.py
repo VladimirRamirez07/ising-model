@@ -54,3 +54,35 @@ def sweep(lattice: Lattice, temperature: float, rng: np.random.Generator) -> int
         if metropolis_step(lattice, temperature, rng):
             flips += 1
     return flips
+
+
+def checkerboard_sweep(lattice: Lattice, temperature: float, rng: np.random.Generator) -> None:
+    """A vectorized sweep that updates the lattice one color at a time.
+
+    On a checkerboard coloring, a site's four neighbors are all the opposite
+    color, so every site of one color can be updated at once with its neighbors
+    held fixed. This replaces the per-spin Python loop with two NumPy array
+    operations per sweep, which is dramatically faster for large lattices.
+    """
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+
+    spins = lattice.spins
+    size = lattice.size
+    rows, cols = np.indices((size, size))
+    color = (rows + cols) % 2
+
+    for current in (0, 1):
+        s = spins.astype(np.int64)
+        neighbor_sum = (
+            np.roll(s, 1, axis=0)
+            + np.roll(s, -1, axis=0)
+            + np.roll(s, 1, axis=1)
+            + np.roll(s, -1, axis=1)
+        )
+        delta = 2.0 * J * s * neighbor_sum
+        # Clip the exponent at 0 to avoid overflow; delta <= 0 is always accepted.
+        probabilities = np.exp(np.clip(-delta / (K_B * temperature), a_min=None, a_max=0.0))
+        accept = (delta <= 0) | (rng.random((size, size)) < probabilities)
+        flip = accept & (color == current)
+        spins[flip] = -spins[flip]
