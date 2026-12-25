@@ -8,7 +8,7 @@ through a pull request.
       constants and CI.
 - [x] Phase 1 - Lattice: spin lattice (ordered and random init), total energy and
       magnetization, with tests.
-- [ ] Phase 2 - Metropolis dynamics: single-spin updates and full sweeps with the
+- [x] Phase 2 - Metropolis dynamics: single-spin updates and full sweeps with the
       Metropolis acceptance rule, with tests.
 - [ ] Phase 3 - Observables: energy, magnetization, specific heat and
       susceptibility with equilibration and sampling.
