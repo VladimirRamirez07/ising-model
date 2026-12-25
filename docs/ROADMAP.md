@@ -6,7 +6,7 @@ through a pull request.
 
 - [x] Phase 0 - Foundation: tooling (NumPy, pytest, ruff), project layout, model
       constants and CI.
-- [ ] Phase 1 - Lattice: spin lattice (ordered and random init), total energy and
+- [x] Phase 1 - Lattice: spin lattice (ordered and random init), total energy and
       magnetization, with tests.
 - [ ] Phase 2 - Metropolis dynamics: single-spin updates and full sweeps with the
       Metropolis acceptance rule, with tests.
