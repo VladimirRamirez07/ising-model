@@ -14,7 +14,7 @@ through a pull request.
       susceptibility with equilibration and sampling.
 - [x] Phase 4 - Temperature sweep: run across a temperature range and locate the
       critical point.
-- [ ] Phase 5 - Visualization: plots of the observables vs temperature and lattice
-      snapshots / animation.
+- [x] Phase 5 - Visualization: plots of the observables vs temperature and lattice
+      snapshots.
 - [ ] Phase 6 - Performance: vectorized checkerboard updates with a benchmark.
 - [ ] Phase 7 - Polish: CLI, reproducible runs, documentation and a README gallery.
