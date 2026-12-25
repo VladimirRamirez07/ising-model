@@ -17,4 +17,4 @@ through a pull request.
 - [x] Phase 5 - Visualization: plots of the observables vs temperature and lattice
       snapshots.
 - [x] Phase 6 - Performance: vectorized checkerboard updates with a benchmark.
-- [ ] Phase 7 - Polish: CLI, reproducible runs, documentation and a README gallery.
+- [x] Phase 7 - Polish: CLI, reproducible runs, documentation and a README gallery.
