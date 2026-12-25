@@ -12,7 +12,7 @@ through a pull request.
       Metropolis acceptance rule, with tests.
 - [x] Phase 3 - Observables: energy, magnetization, specific heat and
       susceptibility with equilibration and sampling.
-- [ ] Phase 4 - Temperature sweep: run across a temperature range and locate the
+- [x] Phase 4 - Temperature sweep: run across a temperature range and locate the
       critical point.
 - [ ] Phase 5 - Visualization: plots of the observables vs temperature and lattice
       snapshots / animation.
