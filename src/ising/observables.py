@@ -8,13 +8,14 @@ near the critical temperature.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
 
 from .constants import K_B
 from .lattice import ordered, random
-from .metropolis import sweep
+from .metropolis import checkerboard_sweep
 
 
 def specific_heat(energies: np.ndarray, temperature: float, n_spins: int) -> float:
@@ -49,6 +50,7 @@ def simulate(
     equilibration_sweeps: int = 1000,
     measurement_sweeps: int = 2000,
     start: str = "random",
+    sweeper: Callable[[object, float, np.random.Generator], object] = checkerboard_sweep,
 ) -> Measurement:
     """Run the Metropolis simulation at one temperature and return its observables.
 
@@ -63,12 +65,12 @@ def simulate(
         raise ValueError("start must be 'random' or 'ordered'")
 
     for _ in range(equilibration_sweeps):
-        sweep(lattice, temperature, rng)
+        sweeper(lattice, temperature, rng)
 
     energies = np.empty(measurement_sweeps)
     magnetizations = np.empty(measurement_sweeps)
     for step in range(measurement_sweeps):
-        sweep(lattice, temperature, rng)
+        sweeper(lattice, temperature, rng)
         energies[step] = lattice.energy()
         magnetizations[step] = abs(lattice.magnetization())
 
